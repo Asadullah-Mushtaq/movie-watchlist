@@ -1,0 +1,157 @@
+:root {
+  --bg: #0a0b0f;
+  --card: #161821;
+  --text: #eaeef9;
+  --muted: #9aa4b2;
+  --primary: #ff4655; /* Netflix red */
+  --accent: #00c2ff;  /* Light blue for hover */
+  --danger: #ff6a6a;
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 40px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.subtitle {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.row { display: flex; align-items: center; }
+.space-between { justify-content: space-between; }
+.gap { gap: 12px; }
+.grow { flex: 1; }
+.grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+  gap: 18px; 
+}
+
+.card {
+  background: linear-gradient(135deg, #14151b 0%, #1c1e29 100%);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  border: 1px solid #2a2d3f;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+}
+
+h2 {
+  color: var(--accent);
+  margin-top: 40px;
+  border-left: 4px solid var(--primary);
+  padding-left: 10px;
+}
+
+.badge {
+  background: var(--primary);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.muted { color: var(--muted); }
+
+.btn {
+  background: transparent;
+  border: 1px solid #2b2f47;
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+.btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+.btn.danger { border-color: var(--danger); color: var(--danger); }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field input, .field select {
+  background: #0e1017;
+  border: 1px solid #2d3148;
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  outline: none;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.movie-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 12px 0 8px;
+  color: #fff;
+}
+
+/* ⭐ Gold star rating */
+.star-btn {
+  font-size: 20px;
+  color: #666;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+}
+.star-btn:hover {
+  color: gold;
+  transform: scale(1.2);
+}
+.star-btn.filled {
+  color: gold;
+  text-shadow: 0 0 10px gold;
+  transform: scale(1.05);
+}
+
+/* ✨ Gentle glow on highly rated cards */
+.card.glow {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  transition: all 0.3s ease-in-out;
+}
+/* 🔴 Red glow for low-rated movies */
+.card.low-rated {
+  box-shadow: 0 0 18px rgba(255, 70, 85, 0.6);
+  border: 1px solid rgba(255, 70, 85, 0.9);
+  transition: all 0.3s ease-in-out;
+}
